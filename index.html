@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Management Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div class="header-left">
+        <div class="logo">
+  <img src="D:\Mini Project WebTech\main_logo.png" alt="Logo">
+</div>
+
+        <div class="header-text">
+          <h1>User Management Console</h1>
+          <p>Manage and organize your users</p>
+        </div>
+      </div>
+        <div class="header-controls">
+          <!-- Dark mode switch -->
+          <label class="switch" title="Toggle dark mode">
+            <input type="checkbox" id="darkModeSwitch" aria-label="Dark mode switch">
+            <span class="slider"></span>
+          </label>
+        </div>
+      <button class="btn btn-primary" onclick="openAddUserModal()">
+        <span>➕</span> Add User
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Filters -->
+    <div class="filters">
+      <div class="filters-row">
+        <div class="search-wrapper">
+          <span class="search-icon">🔍</span>
+          <input 
+            type="text" 
+            id="searchInput" 
+            class="input" 
+            placeholder="Search by name or email..."
+            oninput="applyFilters()"
+          >
+        </div>
+        <select id="roleFilter" class="select" onchange="applyFilters()">
+          <option value="all">All Roles</option>
+          <option value="Faculty">Faculty</option>
+          <option value="Student">Student</option>
+          <option value="Non-teaching Staff">Non-teaching Staff</option>
+        </select>
+        <select id="statusFilter" class="select" onchange="applyFilters()">
+          <option value="all">All Statuses</option>
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+        </select>
+        <button class="btn btn-outline" onclick="resetFilters()">Reset</button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats" id="stats">
+      <div class="stat-card">
+        <div class="stat-label">Total Users</div>
+        <div class="stat-value" id="totalUsers">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Active</div>
+        <div class="stat-value success" id="activeUsers">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Inactive</div>
+        <div class="stat-value" id="inactiveUsers">0</div>
+      </div>
+    </div>
+
+    <!-- User Grid -->
+    <div class="user-grid" id="userGrid"></div>
+    <div class="empty-state" id="emptyState" style="display: none;">
+      <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
+      </svg>
+      <h3>No users found</h3>
+      <p id="emptyMessage">Get started by adding your first user</p>
+      <button class="btn btn-primary" onclick="openAddUserModal()">
+        <span>➕</span> Add Your First User
+      </button>
+    </div>
+  </main>
+
+  <!-- User Modal -->
+  <div class="modal-overlay" id="userModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add New User</h2>
+        <p id="modalDescription">Enter the details for the new user.</p>
+      </div>
+      <form id="userForm" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label for="userName">Name</label>
+          <input type="text" id="userName" class="input" placeholder="Enter name" required>
+          <div class="error-message" id="nameError"></div>
+        </div>
+        <div class="form-group">
+          <label for="userEmail">Email</label>
+          <input type="email" id="userEmail" class="input" placeholder="Enter email" required>
+          <div class="error-message" id="emailError"></div>
+        </div>
+        <div class="form-group">
+          <label for="userRole">Role</label>
+          <select id="userRole" class="select">
+            <option value="Faculty">Faculty</option>
+            <option value="Student">Student</option>
+            <option value="Non-teaching Staff">Non-teaching Staff</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="userStatus">Status</label>
+          <select id="userStatus" class="select">
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeUserModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="submitBtn">Add User</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-overlay" id="deleteModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Delete User</h2>
+        <p>Are you sure you want to delete <strong id="deleteUserName"></strong>? This action cannot be undone.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeDeleteModal()">Cancel</button>
+        <button class="btn btn-destructive" onclick="confirmDelete()">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <div class="toast-content">
+      <div class="toast-title" id="toastTitle"></div>
+      <div class="toast-description" id="toastDescription"></div>
+    </div>
+  </div>
+
+  
+
+  <script src="script.js"></script>
+</body>
+</html>

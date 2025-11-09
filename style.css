@@ -1,0 +1,894 @@
+/* ========== Global Styles ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Primary branding */
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+
+  /* Light theme colors */
+  --bg: #f9fafb;          /* page background */
+  --surface: #ffffff;     /* elevated surfaces */
+  --card: #ffffff;        /* cards, modals */
+  --text: #0f1724;        /* main text */
+  --muted: #6b7280;       /* secondary text */
+  --border: #e5e7eb;      /* dividers */
+  --shadow: rgba(0,0,0,0.06);
+
+  /* Role colors */
+  --faculty: #4f46e5;
+  --student: #0ea5e9;
+  --staff: #10b981;
+
+  /* Status */
+  --success: #16a34a;
+  --danger: #dc2626;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Add an overlay to ensure content readability */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(249, 250, 251, 0.85); /* var(--bg) with reduced opacity */
+  z-index: -1;
+}
+
+/* ========== Header ========== */
+.header {
+  background: var(--surface);
+  border-bottom: 2px solid var(--primary);
+  padding: 1.5rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 4px 6px var(--shadow);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-right: 0.5rem;
+}
+
+/* Toggle switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 52px;
+  height: 28px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #e6eaf8;
+  transition: .3s;
+  border-radius: 28px;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.04);
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 22px;
+  width: 22px;
+  left: 4px;
+  bottom: 3px;
+  background-color: white;
+  transition: .3s;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(31,41,55,0.12);
+}
+
+.switch input:checked + .slider {
+  background-color: var(--primary);
+}
+
+.switch input:checked + .slider:before {
+  transform: translateX(24px);
+}
+
+/* Keep switch visually light in dark mode (slider thumb and background remain visible) */
+body.dark .switch .slider {
+  background-color: rgba(255,255,255,0.08);
+}
+body.dark .switch input:checked + .slider {
+  background-color: var(--primary);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo {
+  font-size: 2rem;
+  background: var(--primary);
+  color: white;
+  border-radius: 12px;
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 4px rgba(79, 70, 229, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.logo img {
+  width: 40px;         /* adjust for your preferred logo size */
+  height: 40px;
+  object-fit: contain;  /* keeps aspect ratio */
+  border-radius: 8px;   /* optional - rounds corners */
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+.header-text h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: -0.5px;
+  margin-bottom: 0.2rem;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.05);
+}
+
+.header-text p {
+  color: var(--gray);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* ========== Buttons ========== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-outline {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.btn-outline:hover {
+  background: #f3f4f6;
+}
+
+.btn-destructive {
+  background: var(--danger);
+  color: white;
+}
+
+.btn-destructive:hover {
+  background: #b91c1c;
+}
+
+/* ========== Containers ========== */
+.container {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+/* ========== Filters ========== */
+.filters {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 4px var(--shadow);
+}
+
+.filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.search-wrapper {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: var(--gray);
+}
+
+.input {
+  width: 100%;
+  padding: 0.5rem 0.75rem 0.5rem 2rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  font-size: 0.95rem;
+}
+
+.input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+}
+
+.select {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  font-size: 0.95rem;
+  background-color: white;
+}
+
+/* ========== Stats ========== */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-card {
+  flex: 1;
+  min-width: 180px;
+  background: var(--card);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 2px 4px var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.stat-label {
+  color: var(--gray);
+  font-size: 0.9rem;
+}
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-top: 0.25rem;
+}
+
+.stat-value.success {
+  color: var(--success);
+}
+
+/* ========== User List ========== */
+.user-grid {
+  /* container for list items - make it neutral so items appear as separate cards */
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+  box-shadow: none;
+  padding: 0.25rem;
+}
+
+.user-list-header {
+  display: flex;
+  background: var(--surface);
+  border-bottom: 2px solid var(--border);
+  font-weight: 600;
+  color: var(--text);
+  padding: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.sortable {
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  padding-right: 1.5rem;
+}
+
+.sortable:hover {
+  color: var(--primary);
+}
+
+
+.user-list-item {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  margin: 0 0 1rem 0; /* spacing after each user */
+  border-radius: 12px; /* make each user a separate rounded box */
+  border: 1px solid var(--border);
+  background: var(--card); /* card background */
+  box-shadow: 0 6px 18px rgba(31,41,55,0.06);
+  transition: all 0.3s ease;
+  animation: slideIn 0.45s ease forwards;
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.user-list-item:nth-child(even) {
+  /* subtle variation between boxes */
+  background: linear-gradient(180deg, var(--card), rgba(0,0,0,0.02));
+}
+
+.user-list-item:last-child {
+  margin-bottom: 0;
+}
+
+.user-list-item:hover {
+  background-color: #f0f3ff;
+  transform: translateX(5px);
+  box-shadow: 2px 0 8px rgba(79, 70, 229, 0.1);
+}
+
+/* Add animation delay for each item */
+.user-list-item:nth-child(1) { animation-delay: 0.1s; }
+.user-list-item:nth-child(2) { animation-delay: 0.15s; }
+.user-list-item:nth-child(3) { animation-delay: 0.2s; }
+.user-list-item:nth-child(4) { animation-delay: 0.25s; }
+.user-list-item:nth-child(5) { animation-delay: 0.3s; }
+.user-list-item:nth-child(6) { animation-delay: 0.35s; }
+.user-list-item:nth-child(7) { animation-delay: 0.4s; }
+.user-list-item:nth-child(8) { animation-delay: 0.45s; }
+.user-list-item:nth-child(9) { animation-delay: 0.5s; }
+.user-list-item:nth-child(10) { animation-delay: 0.55s; }
+
+.list-column {
+  padding: 0 0.5rem;
+}
+
+.name-column {
+  flex: 2.5;
+  min-width: 200px;
+  padding-right: 2rem;
+}
+
+.email-column {
+  flex: 3;
+  min-width: 280px;
+  padding-right: 2rem;
+}
+
+.role-column {
+  flex: 1.5;
+  min-width: 150px;
+  padding-right: 1.5rem;
+}
+
+.status-column {
+  flex: 1.5;
+  min-width: 150px;
+  padding-right: 1.5rem;
+}
+
+.actions-column {
+  flex: 0 0 140px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding-right: 1rem;
+}
+
+/* Role-specific card styles */
+.user-card[data-role="Faculty"] {
+  background: linear-gradient(to bottom right, #ffffff, rgba(79,46,229,0.03));
+  border-left: 4px solid var(--primary);
+}
+
+.user-card[data-role="Student"] {
+  background: linear-gradient(to bottom right, #ffffff, rgba(14,165,233,0.03));
+  border-left: 4px solid #0ea5e9;
+}
+
+.user-card[data-role="Staff"] {
+  background: linear-gradient(to bottom right, #ffffff, rgba(16,185,129,0.03));
+  border-left: 4px solid #10b981;
+}
+
+.user-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px var(--shadow);
+}
+
+.user-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.user-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.user-info h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.user-info p {
+  color: var(--gray);
+  font-size: 0.9rem;
+}
+
+.user-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+.user-meta span {
+  font-size: 0.9rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 20px;
+  background: #f3f4f6;
+}
+
+.user-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+/* ========== Empty State ========== */
+.empty-state {
+  text-align: center;
+  color: var(--gray);
+  padding: 3rem 1rem;
+}
+
+.empty-state svg {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 1rem;
+  color: var(--primary);
+}
+
+.empty-state h3 {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+/* ========== Modals ========== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(31, 41, 55, 0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal {
+  background: var(--card);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 400px;
+  padding: 1.5rem;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-header h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.modal-header p {
+  color: var(--gray);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.error-message {
+  color: var(--danger);
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========== Toast Notification ========== */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 6px var(--shadow);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  display: none;
+  animation: fadeIn 0.2s ease;
+  z-index: 200;
+}
+
+.toast-title {
+  font-weight: 600;
+}
+
+.toast-description {
+  font-size: 0.9rem;
+  color: var(--gray);
+  margin-top: 0.25rem;
+}
+
+/* Show states for overlays and toast (toggled by JS) */
+.modal-overlay.show {
+  display: flex;
+}
+
+.toast.show {
+  display: block;
+}
+
+/* Small utility styles */
+.btn-ghost {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--gray);
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+}
+.btn-ghost:hover {
+  background: #f3f4f6;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  background: #f3f4f6;
+  color: var(--text);
+  transition: all 0.3s ease;
+  transform-origin: left center;
+}
+
+.user-list-item:hover .badge {
+  transform: scale(1.05);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.btn-ghost {
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-ghost::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(79, 70, 229, 0.1);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease, height 0.4s ease;
+}
+
+.btn-ghost:hover::after {
+  width: 150%;
+  height: 150%;
+}
+
+/* ========== Side Panel (Dark Mode) ========== */
+.side-panel {
+  position: fixed;
+  right: 18px;
+  top: 40%;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.side-panel .btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(31,41,55,0.06);
+}
+
+.panel-placeholder {
+  background: white;
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.6rem;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(31,41,55,0.06);
+}
+
+/* Dark theme variables */
+:root {
+  --bg: #f9fafb;
+  --text: #1f2937;
+  --card: #ffffff;
+  --muted: #6b7280;
+}
+
+body.dark {
+  /* Dark theme variable overrides */
+  --bg: #071024;            /* page background */
+  --surface: #0b1220;       /* elevated surface */
+  --card: #0f1724;          /* cards, modals */
+  --text: #e6eef8;          /* primary text */
+  --muted: #9aa6b2;         /* secondary text */
+  --border: rgba(255,255,255,0.06);
+  --shadow: rgba(0,0,0,0.6);
+  --primary-hover: #6b5de0;
+
+  /* keep primary color same to preserve branding, but it will appear brighter on dark */
+  --primary: #8b7cff;
+
+  background-color: var(--bg);
+  color: var(--text);
+  /* dark-mode background logo (use attached image) */
+  background-image: url('logo_ycce.jpg');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 900px;
+  background-attachment: fixed;
+}
+
+/* Adjust common UI in dark mode */
+body.dark .header {
+  background: linear-gradient(90deg, #071028, #081428);
+  border-bottom-color: rgba(255,255,255,0.06);
+}
+
+body.dark .filters,
+body.dark .stat-card,
+body.dark .user-list-item,
+body.dark .user-list-header,
+body.dark .modal,
+body.dark .toast {
+  background: var(--card);
+  color: var(--text);
+  border-color: rgba(255,255,255,0.06);
+}
+
+body.dark .input,
+body.dark .select {
+  background: #0b1624;
+  color: var(--text);
+  border-color: rgba(255,255,255,0.06);
+}
+
+/* dark badges */
+body.dark .badge { background: rgba(255,255,255,0.03); color: var(--text); }
+
+/* Dark mode toggle active state */
+.btn-toggle-active {
+  background: var(--primary);
+  color: white !important;
+  border-color: var(--primary) !important;
+}
+
+/* Keep the side panel in light style even when dark mode is active */
+body.dark .side-panel,
+body.dark .side-panel .btn,
+body.dark .side-panel .btn.btn-toggle-active {
+  background: rgba(255,255,255,0.92) !important;
+  color: var(--text) !important; /* use default text color for readability */
+  border-color: rgba(0,0,0,0.06) !important;
+  box-shadow: 0 6px 18px rgba(31,41,55,0.06) !important;
+}
+
+/* Ensure icons/labels inside side panel keep readable color in dark mode */
+body.dark .side-panel #darkModeIcon,
+body.dark .side-panel #darkModeLabel {
+  color: var(--text) !important;
+}
+
+/* Smooth transitions for theme changes */
+html, body, .header, .filters, .stat-card, .user-list-item, .modal, .toast, .badge, .input, .select {
+  transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+}
+
+/* Dark-mode overlay: darker tint but allow logo visibility */
+body::before {
+  transition: background-color 300ms ease, opacity 300ms ease;
+}
+
+body.dark::before {
+  /* Dark overlay to make page readable while keeping logo visible */
+  background: linear-gradient(rgba(2,6,12,0.78), rgba(6,10,18,0.9));
+  opacity: 1;
+}
+
+/* Card and list adjustments in dark mode */
+body.dark .user-list-item {
+  /* Make list items visually pop using a frosted, semi-transparent surface */
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border-color: rgba(255,255,255,0.08);
+  box-shadow: 0 12px 30px rgba(2,6,23,0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+body.dark .user-list-header {
+  background: linear-gradient(to bottom, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-bottom-color: rgba(255,255,255,0.04);
+}
+
+/* Make modals and toasts stand out in dark mode */
+body.dark .modal {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border-color: rgba(255,255,255,0.06);
+  box-shadow: 0 14px 36px rgba(2,6,23,0.6);
+  backdrop-filter: blur(6px);
+}
+
+body.dark .toast {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border-color: rgba(255,255,255,0.06);
+  box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+}
+
+body.dark .stat-card {
+  /* Elevated stat cards that contrast with the background */
+  background: linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0.01));
+  border-color: rgba(255,255,255,0.06);
+  box-shadow: 0 10px 24px rgba(2,6,23,0.55);
+  backdrop-filter: blur(4px);
+}
+
+/* Improve input contrast */
+body.dark .input, body.dark .select {
+  background: #071226;
+  color: var(--text);
+  border-color: rgba(255,255,255,0.06);
+}
+
+/* Badge color adjustments for dark mode to increase contrast */
+/* Badge colors (light and dark variants will be handled via variable opacity) */
+.badge-faculty { background: rgba(79,46,229,0.08); color: var(--faculty); }
+.badge-student { background: rgba(14,165,233,0.06); color: var(--student); }
+.badge-staff { background: rgba(16,185,129,0.06); color: var(--staff); }
+
+/* Dark mode variants for badges (slightly stronger background for contrast) */
+body.dark .badge-faculty { background: rgba(79,46,229,0.14); color: var(--faculty); }
+body.dark .badge-student { background: rgba(14,165,233,0.12); color: var(--student); }
+body.dark .badge-staff { background: rgba(16,185,129,0.10); color: var(--staff); }
+
+/* Toast contrast in dark */
+body.dark .toast {
+  background: #0b1220;
+  border-color: rgba(255,255,255,0.04);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+}
+
+/* Ensure primary focus outlines are visible in dark mode */
+body.dark .input:focus, body.dark .select:focus {
+  box-shadow: 0 0 0 3px rgba(79,70,229,0.18);
+}
+
+/* Improve readability for the background logo in dark mode by slightly increasing its size and reducing overlay where appropriate */
+body.dark {
+  background-size: 900px;
+}
+.user-card[data-role="Faculty"] {
+  border-left-color: rgba(139,124,255,0.8);
+}
+
+.user-card[data-role="Student"] {
+  border-left-color: rgba(14,165,233,0.9);
+}
+
+.user-card[data-role="Staff"] {
+  border-left-color: rgba(16,185,129,0.9);
+}
+.badge-active { background: rgba(16,185,129,0.06); color: var(--success); }
+.badge-inactive { background: rgba(156,163,175,0.06); color: var(--muted); }
